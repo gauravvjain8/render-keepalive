@@ -1,8 +1,9 @@
 name: Keep Render Awake
 
 on:
+  workflow_dispatch:
   schedule:
-    # Every 10 minutes between 10:00 and 20:50 IST
+    # Every 10 minutes between 10:00 AM and 9:20 PM IST
     # IST = UTC+5:30
     # 10:00–20:50 IST = 04:30–15:20 UTC
     - cron: "30,40,50 4 * * *"
@@ -14,6 +15,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Curl health endpoint
+      - name: Ping Render app
         run: |
-          curl -fsS tilo-7k0d.onrender.com/login || true
+          curl --fail --silent --show-error https://tilo-7k0d.onrender.com/login
